@@ -1,0 +1,33 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const request = require('supertest');
+const { createHarness } = require('./support/harness');
+const { competition } = require('./support/fixtures');
+test('Guest login, minimal live projection, access boundaries and token revocation', async t => {
+  const h = await createHarness(); t.after(() => h.close());
+  const config = { jwtSecret:'guest-test-secret-at-least-thirty-two-bytes', jwtIssuer:'shooting-stats', jwtAudience:'shooting-stats-web' };
+  const services = require('../services').createServices({...h, config});
+  const app = require('../app').createApp({...h,config,services});
+  assert.equal(await services.queries.liveDisplay({role:'guest'}), null);
+  const f = await competition(h,14);
+  const guest = await services.accounts.createViewer(f.actor,{username:'screen_guest',password:'Guest-pass-123',role:'guest'});
+  assert.equal(guest.role,'guest');
+  const login = await request(app).post('/api/auth/login').send({username:'screen_guest',password:'Guest-pass-123',role:'admin'});
+  assert.equal(login.body.data.user.role,'guest');
+  const token = login.body.data.token;
+  const get = p => request(app).get('/api'+p).auth(token,{type:'bearer'});
+  assert.equal((await get('/auth/me')).status,200);
+  await services.reception.start(f.actor,{groupId:f.groups[0].id,expectedRevision:0,cleared:true});
+  let live = await get('/guest/live');
+  assert.equal(live.status,200); assert.equal(live.body.data.assignments.length,14);
+  assert.equal(live.body.data.state,'running');
+  assert.deepEqual(Object.keys(live.body.data.assignments[0]).sort(), ['gun','lane','name','shots']);
+  for (const p of ['/trainings','/trainings/'+f.roundId+'/snapshot','/trainings/'+f.roundId+'/students','/rounds/'+f.roundId+'/rankings','/rounds/'+f.roundId+'/analytics','/events','/viewers','/settings/mqtt','/exceptions'])
+    assert.equal((await get(p)).status,403,p);
+  assert.equal((await request(app).post('/api/trainings').auth(token,{type:'bearer'}).send({name:'blocked'})).status,403);
+  await services.reception.pause(f.actor,{groupId:f.groups[0].id,expectedRevision:1});
+  live = await get('/guest/live'); assert.equal(live.body.data.state,'paused');
+  assert.ok((await services.accounts.listViewers(f.actor)).some(u=>u.id===guest.id));
+  await services.accounts.setViewerActive(f.actor,guest.id,false);
+  assert.equal((await get('/guest/live')).status,401);
+});

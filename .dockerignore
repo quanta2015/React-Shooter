@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+app/backend/public
+app/backend/.deploy-*
+**/.env
+**/data
+**/test-results
+**/playwright-report
+.superpowers
+.git

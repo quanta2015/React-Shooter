@@ -1,0 +1,66 @@
+# Dependencies and package manager logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment and credentials; keep configuration examples
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Frontend builds and deployment staging
+dist/
+build/
+/app/backend/public/
+/app/backend/.deploy-*/
+*.tsbuildinfo
+.vite/
+.cache/
+
+
+docs/old
+
+# Generated release archives
+/deploy/*.tar
+/deploy/*.tar.gz
+/deploy/*.tgz
+/deploy/*.zip
+
+# Local runtime data, imports and backups
+/app/data/
+/app/backend/data/
+/data/
+/backups/
+/app/backend/backups/
+logs/
+*.log
+*.pid
+*.pid.lock
+*.sock
+/app/mqtt/mosquitto.db
+/app/mqtt/mosquitto.db.new
+
+# Test output and coverage
+coverage/
+.nyc_output/
+playwright-report/
+playwright/.cache/
+test-results/
+
+# Local assistant previews and editor settings
+/.superpowers/brainstorm/
+/app/.workbuddy/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

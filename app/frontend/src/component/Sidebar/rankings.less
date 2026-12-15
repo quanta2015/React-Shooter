@@ -1,0 +1,25 @@
+.application-frame.live-theme {
+  .app-shell { grid-template-columns: 300px minmax(0, 1fr); }
+  .dual-ranking-sidebar { display:grid; grid-template-columns:1fr 1fr; padding:0; height:calc(100dvh - 64px); top:64px; overflow:hidden; background:#eef0eb; }
+  .compact-leaderboard { display:flex; flex-direction:column; min-width:0; min-height:0; padding:13px 6px 10px; }
+  .compact-leaderboard + .compact-leaderboard { border-left:1px solid #d5dcce; }
+  .compact-leaderboard header { display:flex; justify-content:space-between; align-items:center; gap:3px; min-height:30px; margin-bottom:6px; }
+  .compact-leaderboard h2 { font:600 13px 'PingFang SC','Microsoft YaHei',sans-serif; margin:0; white-space:nowrap; }
+  .compact-leaderboard .ranking-live-state { font-size:7px; gap:3px; }
+  .compact-ranking-list { padding:0; margin:0; list-style:none; display:grid; grid-template-rows:repeat(var(--ranking-slots),minmax(0,1fr)); gap:5px; flex:1; min-height:0; }
+  .compact-ranking-list li { display:grid; grid-template-columns:29px minmax(0,1fr); grid-template-rows:16px 19px; align-content:center; gap:1px 3px; padding:4px; min-height:0; border:1px solid #d8dfd3; border-radius:4px; background:#fffef9; }
+  .compact-ranking-list li:first-child:not(.ranking-slot-empty) { background:#f4eee2; border-color:#ded1ba; }
+  .training-ranking-list li:first-child:not(.ranking-slot-empty) { background:#e4ecdd; border-color:#bfceaf; }
+  .compact-rank { grid-column:1; grid-row:1; color:#7b866f; font-size:7px; white-space:nowrap; }
+  .compact-rank b { font-size:12px; font-variant-numeric:tabular-nums; }
+  .compact-name { grid-column:2; grid-row:1; font-size:11px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .compact-detail { grid-column:1 / -1; grid-row:2; align-self:center; font-size:7px; color:#89917f; max-width:55px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .compact-score { grid-column:2; grid-row:2; justify-self:end; align-self:center; font-size:16px; line-height:1; font-weight:600; color:#aa0000; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .compact-score small { font-size:6px; font-weight:400; margin-left:1px; color:#ab8580; }
+  .ranking-error { font-size:9px; color:#a05e50; margin:0 0 6px; }
+  .ranking-error button { font-size:9px; padding:3px; }
+  @media(min-width:1600px) { .live-page .lane-name { font-size:clamp(22px,12cqi,24px); } }
+  @media(max-width:1100px) { .app-shell { grid-template-columns:230px minmax(0,1fr); } .compact-leaderboard { padding-left:4px; padding-right:4px; } .compact-name { font-size:10px; } .compact-score { font-size:15px; } .compact-detail { max-width:48px; font-size:6.5px; } }
+  @media(max-width:800px) { .dual-ranking-sidebar { height:calc(100dvh - 88px); top:88px; } }
+  @media(max-height:720px) { .compact-ranking-list { gap:3px; } .compact-ranking-list li { grid-template-rows:12px 14px; padding:2px 3px; } .compact-name { font-size:9px; } .compact-score { font-size:13px; } }
+}

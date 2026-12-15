@@ -1,0 +1,3 @@
+import {NavLink,useLocation} from 'react-router-dom';
+import {useAuth} from '@/hooks/useAuth';
+export default function Nav(){const{user,isAdmin,logout}=useAuth(),{search}=useLocation();return <header className="topbar"><span className="topbar-title">训练管理 / <b>数据统计系统</b></span><nav className="top-navigation" aria-label="主导航">{[['students','学生与训练'],['training','轮次与分组'],['live','现场成绩'],['rankings','成绩排名'],...(isAdmin?[['settings','系统设置']]:[])].map(([id,label])=><NavLink key={id} to={'/'+id+search}>{label}</NavLink>)}</nav><div className="topbar-account"><span className="role-tag">{isAdmin?'管理员':'只读浏览'}</span><span>{user?.displayName||user?.username}</span><button className="text-button" onClick={logout}>退出登录</button></div></header>;}

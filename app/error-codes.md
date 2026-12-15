@@ -1,0 +1,12 @@
+# 业务失败处理
+
+- 401 UNAUTHORIZED：登录失效，清理标签页令牌并重新登录。
+- 403 FORBIDDEN / PREVIEW_OWNER：无权限或预览不属于当前管理员。
+- 409 STALE_REVISION：数据已变化，重新读取快照或晋级预览。
+- 409 VENUE_BUSY / GROUP_ORDER：场地占用或分组顺序冲突。
+- 409 ROUND_LOCKED / ROSTER_LOCKED / PROMOTION_EXISTS：历史已锁定，不能覆盖。
+- 409 INCOMPLETE_GROUP / ROUND_INCOMPLETE / SHOT_OCCUPIED：成绩尚未完整或发次已被使用。
+- 422 INVALID_* / CLEAR_REQUIRED / CLAIM_REASON：修正输入、确认现场清零或说明认领原因。
+- 503 MQTT_OFFLINE：订阅未就绪，检查实际连接；查询仍可用。
+
+错误响应不包含数据库密码、原始SQL或MQTT凭据。MQTT隔离原因如OUTSIDE_WINDOW、RETAINED_MESSAGE、EMPTY_LANE、INVALID_TIME会显示在管理员异常核对中。

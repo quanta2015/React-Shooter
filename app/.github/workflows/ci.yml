@@ -1,0 +1,43 @@
+name: Shooting statistics verification
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: isolated_ci_password
+          MYSQL_ROOT_HOST: '%'
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "mysqladmin ping --silent"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    env:
+      TEST_DB_HOST: 127.0.0.1
+      TEST_DB_PORT: 3306
+      TEST_DB_USER: root
+      TEST_DB_PASSWORD: isolated_ci_password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.1
+          cache: npm
+          cache-dependency-path: |
+            app/backend/package-lock.json
+            app/frontend/package-lock.json
+      - run: npm --prefix app/backend ci
+      - run: npm --prefix app/frontend ci
+      - run: sudo apt-get update && sudo apt-get install -y mysql-client
+      - run: npm --prefix app/frontend run lint
+      - run: node --test deploy/deploy.test.js app/mqtt/mqttShooter.test.js
+      - run: node deploy/deploy.js
+      - run: npm --prefix app/backend test
+      - run: cd app/frontend && npx playwright install --with-deps chromium
+      - run: npm --prefix app/frontend run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure-evidence
+          path: app/frontend/test-results

@@ -1,0 +1,14 @@
+{
+  "name": "shooter",
+  "private": true,
+  "scripts": {
+    "deploy": "node deploy/deploy.js",
+    "mqtt": "node app/mqtt/mqttShooter.js",
+    "start": "npm --prefix app/backend start",
+    "test": "node --test deploy/deploy.test.js app/mqtt/mqttShooter.test.js && npm --prefix app/backend test",
+    "mqtt:monitor": "node app/backend/scripts/mqtt-score.js"
+  },
+  "engines": {
+    "node": ">=24.22.1 <25"
+  }
+}
